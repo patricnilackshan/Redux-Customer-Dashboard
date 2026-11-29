@@ -1,64 +1,101 @@
-# ReduxExplained_CustomerDashboard
+<div align="center">
 
-**Redux** State Management explained using a simple Customer `add` and `remove` dashboard.
+# Redux Customer Dashboard
 
-## Installation
+A small React + TypeScript dashboard that explains Redux state management through adding and removing customers.
 
-1. Clone the repository:
+![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Redux](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=flat-square&logo=redux&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 
-   ```bash
-   git clone https://github.com/patricnilackshan/ReduxExplained_CustomerDashboard.git
-   cd ReduxExplained_CustomerDashboard
-   ```
+</div>
 
-2. Install dependencies:
+## Overview
 
-   ```bash
-   npm install
-   ```
+A personal teaching project that walks through the Redux workflow (store, actions, reducers, dispatch, selectors and view components) using a minimal customer list. The reducer code is annotated with comments explaining why Immer-style mutation and returning a new state both work, while reassigning `state` does not.
 
-3. Start the project:
+## Features
 
-   ```bash
-   npm run dev
-   ```
+- Add a customer by name (empty input is ignored)
+- Remove a customer from the list
+- Empty-state message when no customers exist
+- Single Redux Toolkit slice (`addCustomer`, `removeCustomer`) mounted as `customerState` in the store
+- Typed with TypeScript; Redux DevTools can be enabled with one flag in `src/store/store.ts`
 
-## Redux Workflow Overview
+## Tech Stack
 
-1. Store:
+| Layer | Technology |
+|-------|------------|
+| UI | React 18, TypeScript 5.6 |
+| State management | Redux Toolkit 2, React Redux 9 |
+| Build tool | Vite 5 |
+| Linting | ESLint 9, typescript-eslint |
 
-   The central place where the entire application state is stored. It holds the current state and allows access to it.
+## Getting Started
 
-2. Actions:
+### Prerequisites
+- Node.js 18+ and npm
 
-   Plain JavaScript objects that represent a change or event in the application. Each action must have a `type` property and can have additional data (payload). Actions are dispatched to signal that something happened.
+### Installation & Run
+```bash
+git clone https://github.com/patricnilackshan/Redux-Customer-Dashboard.git
+cd Redux-Customer-Dashboard
+npm install
+npm run dev        # start the Vite dev server
+npm run build      # type-check and build to dist/
+npm run preview    # preview the production build
+```
 
-3. Reducers:
+## Usage
 
-   Pure functions that take the current state and an action as arguments and return a new state. They determine how the state changes in response to actions. Redux requires that reducers are pure, meaning they do not have side effects and do not mutate the existing state.
+### Redux Workflow Overview
 
-4. Dispatch:
+1. **Store** — The central place where the entire application state is stored. It holds the current state and allows access to it.
+2. **Actions** — Plain JavaScript objects that represent a change or event in the application. Each action has a `type` property and can carry additional data (payload). Actions are dispatched to signal that something happened.
+3. **Reducers** — Pure functions that take the current state and an action and return a new state. Redux requires reducers to be pure: no side effects and no mutation of the existing state (Redux Toolkit uses Immer so "mutating" code inside `createSlice` is safe).
+4. **Dispatch** — Sending an action to the store. Redux invokes the matching reducer, which computes the new state.
+5. **Selectors** — Functions that extract specific pieces of data from the state, making access efficient and reusable.
+6. **View Components** — UI components connected to the store via `useSelector` (read) and `useDispatch` (send actions).
 
-   The process of sending an action to the store. When an action is dispatched, Redux invokes the appropriate reducer, which computes the new state based on the action.
+### Workflow Steps
 
-5. Selectors:
+1. **User interaction** — the user clicks a button (e.g. *Add Customer*).
+2. **Dispatch action** — an action such as `addCustomer` is dispatched.
+3. **Reducer processes action** — the reducer updates the state.
+4. **New state** — the store holds the updated state.
+5. **Re-render** — components that depend on that state re-render.
 
-   Functions that extract specific pieces of data from the state. Selectors help in accessing state data efficiently, making it easier to reuse and maintain.
+### Benefits of Redux
 
-6. View Components:
+- Centralized, predictable state management
+- Easier debugging with tools such as Redux DevTools
+- Efficient state updates in larger applications
 
-   UI components that are connected to the Redux store. They use hooks like `useSelector` to read data from the store and `useDispatch` to send actions.
+## Project Structure
 
-## Workflow Steps
+```
+Redux-Customer-Dashboard/
+├── index.html
+├── src/
+│   ├── components/
+│   │   ├── CustomerAdd.tsx          # form that dispatches addCustomer
+│   │   └── CustomerView.tsx         # list that selects state and dispatches removeCustomer
+│   ├── store/
+│   │   ├── store.ts                 # configureStore (customerState reducer)
+│   │   └── slices/customerSlice.ts  # customer slice with annotated reducers
+│   ├── App.tsx                      # page layout
+│   └── main.tsx                     # entry point with Redux Provider
+├── eslint.config.js
+├── tsconfig*.json
+└── vite.config.ts
+```
 
-1. **User Interaction**: A user interacts with the UI (e.g., clicks a button).
-2. **Dispatch Action**: An action is dispatched (e.g., `addCustomer`).
-3. **Reducer Processes Action**: The reducer processes the action and updates the state.
-4. **New State**: The store updates with the new state.
-5. **Re-render**: Components that rely on that piece of state re-render to reflect the updated data.
+## License
 
-## Benefits of Redux
+Distributed under the MIT License. See [`LICENSE`](LICENSE) for details.
 
-- Centralized state management, making state predictable.
-- Easy debugging with tools like Redux DevTools.
-- Enhanced performance for large applications due to efficient state updates.
+## Author
+
+**Patric Nilackshan** — [GitHub](https://github.com/patricnilackshan) · [LinkedIn](https://linkedin.com/in/patricnilackshan)
