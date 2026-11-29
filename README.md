@@ -40,8 +40,8 @@ A personal teaching project that walks through the Redux workflow (store, action
 
 ### Installation & Run
 ```bash
-git clone https://github.com/patricnilackshan/redux-customer-dashboard.git
-cd redux-customer-dashboard
+git clone https://github.com/patricnilackshan/Redux-Customer-Dashboard.git
+cd Redux-Customer-Dashboard
 npm install
 npm run dev        # start the Vite dev server
 npm run build      # type-check and build to dist/
@@ -76,7 +76,7 @@ npm run preview    # preview the production build
 ## Project Structure
 
 ```
-redux-customer-dashboard/
+Redux-Customer-Dashboard/
 ├── index.html
 ├── src/
 │   ├── components/
